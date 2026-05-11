@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="18 Anthropic releases across 80 days — Feb–May 2026. An interactive timeline from Builder Summit Bangalore." />
+<meta property="og:title" content="Builder Summit Bangalore — keep shipping" />
+<meta property="og:description" content="18 Anthropic releases across 80 days — Feb–May 2026." />
+<meta property="og:type" content="website" />
+<title>Builder Summit Bangalore — keep shipping</title>
+<style>
+:root {
+  --blue:      #00A6FA;
+  --blue-dark: #0091DD;
+  --hl:        #7DD8FF;
+  --ink:       #0A0A0A;
+  --ink-2:     #1C1C1E;
+  --muted:     rgba(10,10,10,0.55);
+  --border:    rgba(10,10,10,0.14);
+  --paper:     #FFFFFF;
+  --bg:        #00A6FA;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.10), 0 3px 10px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.14), 0 12px 36px rgba(0,0,0,0.10);
+  --font:      -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --font-disp: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+a:hover { opacity: 0.75; }
+button { font-family: inherit; }
+
+.page { min-height: 100vh; }
+
+/* ── HERO ─────────────────────────────────────────────────────── */
+.hero {
+  padding: 64px 32px 56px;
+  border-bottom: 1px solid rgba(0,0,0,0.12);
+}
+.hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--blue);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+.dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--blue);
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.hero-title {
+  font-family: var(--font-disp);
+  font-size: clamp(40px, 6vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  margin: 0 0 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.hero-serif {
+  display: block;
+  color: var(--paper);
+  font-style: italic;
+  font-weight: 700;
+}
+.hero-sub {
+  display: block;
+  font-family: var(--font);
+  font-size: clamp(16px, 1.8vw, 21px);
+  font-weight: 600;
+  font-style: normal;
+  margin-top: 10px;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.hero-blurb {
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 560px;
+  margin: 0 0 28px;
+  color: var(--ink);
+}
+.hero-blurb a { font-weight: 700; text-decoration: none; color: var(--ink); border-bottom: 2px solid var(--ink); }
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.hero-stats > div {
+  display: flex; flex-direction: column;
+  border-left: 2px solid var(--ink);
+  padding-left: 14px;
+}
+.hero-stats strong {
+  font-family: var(--font-disp);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+.hero-stats span {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+/* ── TIMELINE ─────────────────────────────────────────────────── */
+.timeline {
+  padding: 72px 32px 40px;
+  position: relative;
+}
+.timeline-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  position: relative;
+}
+.timeline-rail {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: var(--ink);
+  opacity: 0.2;
+  transform: translateX(-50%);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  align-items: start;
+  gap: 0;
+  margin-bottom: 48px;
+  cursor: pointer;
+}
+.entry-left .entry-card  { grid-column: 1; justify-self: end;   margin-right: 24px; }
+.entry-left .entry-marker { grid-column: 2; }
+.entry-right .entry-marker { grid-column: 2; }
+.entry-right .entry-card { grid-column: 3; justify-self: start; margin-left: 24px; }
+
+.entry-left .entry-card::after,
+.entry-right .entry-card::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  width: 24px;
+  height: 2px;
+  background: var(--ink);
+  opacity: 0.2;
+}
+.entry-left .entry-card::after  { right: -27px; }
+.entry-right .entry-card::before { left: -27px; }
+
+.entry-marker {
+  position: sticky;
+  top: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 22px;
+  z-index: 2;
+}
+.marker-dot {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 0 0 0 3px var(--bg);
+  transition: transform 0.18s, background 0.18s;
+}
+.entry:hover .marker-dot { transform: scale(1.25); background: var(--ink); }
+.marker-num {
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--ink);
+  color: var(--blue);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.entry-card {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid rgba(0,0,0,0.10);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+  max-width: 520px;
+  padding: 20px;
+  display: flex;
+  gap: 16px;
+  transition: transform 0.18s, box-shadow 0.18s;
+  will-change: transform;
+}
+.entry:hover .entry-card {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.entry-open .entry-card {
+  background: var(--hl);
+  box-shadow: var(--shadow-md);
+  border-left: 3px solid var(--ink);
+}
+.entry-card:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.entry-icon {
+  flex-shrink: 0;
+  width: 60px; height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--blue);
+  border: 1px solid rgba(0,0,0,0.10);
+  border-radius: 10px;
+  align-self: flex-start;
+}
+.entry-body { flex: 1; min-width: 0; }
+
+.entry-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+.entry-cat {
+  font-family: var(--font);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--blue);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.entry-cat[data-cat="Claude Code"] { background: #003D5C; color: #7DD8FF; }
+.entry-cat[data-cat="Security"]    { background: #2D0A0A; color: #FFA8A8; }
+.entry-cat[data-cat="Office"]      { background: #0A2D0A; color: #A8FFB8; }
+.entry-cat[data-cat="Platform"]    { background: #1A0A2D; color: #C8A8FF; }
+.entry-cat[data-cat="Cowork"]      { background: #2D1A0A; color: #FFD08A; }
+.entry-cat[data-cat="API"]         { background: #002D2D; color: #7DFFF0; }
+.entry-cat[data-cat="Computer Use"]{ background: #1A2D0A; color: #D0FF8A; }
+.entry-cat[data-cat="Design"]      { background: #2D0A1A; color: #FFA8D0; }
+.entry-cat[data-cat="Finance"]     { background: #1A1A0A; color: #F0FF8A; }
+.entry-date {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  opacity: 0.55;
+}
+.entry-date em { font-style: normal; }
+
+.entry-title {
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  margin: 4px 0 6px;
+  color: var(--ink);
+}
+.entry-tweet {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--ink);
+  opacity: 0.6;
+}
+
+.entry-expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s ease;
+  overflow: hidden;
+}
+.entry-expand.is-open { grid-template-rows: 1fr; }
+.entry-expand > .entry-expand-inner { min-height: 0; }
+
+.entry-blurb {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 12px 0 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0,0,0,0.10);
+  color: var(--ink-2);
+}
+.entry-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 2px;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--ink);
+  color: var(--blue);
+  padding: 6px 13px;
+  border-radius: 6px;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.15s, transform 0.12s;
+}
+.btn-primary:hover { opacity: 0.85; transform: translateY(-1px); color: var(--blue); text-decoration: none; }
+.entry-hint {
+  font-size: 12px;
+  color: var(--ink);
+  opacity: 0.45;
+}
+.entry-toggle {
+  margin-top: 8px;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  opacity: 0.75;
+  letter-spacing: 0.01em;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.entry-open .entry-toggle { opacity: 0.9; }
+
+/* ── TIMELINE END ─────────────────────────────────────────────── */
+.timeline-end {
+  text-align: center;
+  padding: 32px 20px 48px;
+  position: relative;
+  z-index: 2;
+}
+.timeline-end svg { margin: 0 auto 16px; display: block; opacity: 0.3; }
+.end-text {
+  font-family: var(--font-disp);
+  font-size: 28px;
+  font-weight: 700;
+  font-style: italic;
+  margin: 0;
+  color: var(--ink);
+}
+.end-sub {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.5;
+  margin: 8px 0 0;
+}
+
+/* ── FOOTER ───────────────────────────────────────────────────── */
+.footer {
+  border-top: 1px solid rgba(0,0,0,0.12);
+  padding: 28px 32px;
+  background: var(--bg);
+}
+.footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.footer-inner svg { flex-shrink: 0; opacity: 0.35; }
+.footer p {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink);
+  opacity: 0.65;
+}
+.footer em { font-size: 13px; font-style: italic; }
+
+/* ── RESPONSIVE ───────────────────────────────────────────────── */
+@media (max-width: 880px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .timeline-rail { left: 28px; transform: none; }
+  .entry { grid-template-columns: 52px 1fr; gap: 0; }
+  .entry-left .entry-card,
+  .entry-right .entry-card {
+    grid-column: 2;
+    justify-self: stretch;
+    margin: 0 0 0 16px;
+    max-width: none;
+  }
+  .entry-left .entry-marker,
+  .entry-right .entry-marker { grid-column: 1; }
+  .entry-left .entry-card::after,
+  .entry-right .entry-card::after { display: none; }
+  .entry-left .entry-card::before,
+  .entry-right .entry-card::before {
+    content: "";
+    position: absolute;
+    top: 32px;
+    left: -19px;
+    width: 16px;
+    height: 2px;
+    background: var(--ink);
+    opacity: 0.2;
+    display: block;
+  }
+  .entry-card { padding: 16px; gap: 14px; }
+  .entry-icon { width: 48px; height: 48px; }
+  .entry-icon svg { width: 48px; height: 48px; }
+  .entry-title { font-size: 14px; }
+}
+
+@media (max-width: 520px) {
+  .hero { padding: 32px 20px; }
+  .timeline { padding: 48px 16px 20px; }
+  .footer { padding: 20px 16px; }
+  .hero-stats { gap: 20px; }
+  .hero-stats strong { font-size: 26px; }
+  .entry-card { padding: 14px; flex-direction: column; }
+  .entry-icon { width: 44px; height: 44px; }
+  .entry-icon svg { width: 44px; height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot { animation: none; }
+  .entry:hover .entry-card { transform: none; }
+  .entry-expand { transition: none; }
+  .entry:hover .marker-dot { transform: none; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel">
+const { useState } = React;
+
+const RELEASES = [
+  {
+    id: 1, date: "Feb 17, 2026", approx: false, category: "Model",
+    title: "Claude Sonnet 4.6",
+    blurb: "A full upgrade across coding, computer use, long-context reasoning, and design — with a 1M-token context window in beta. Outperforms Opus 4.6 on several office and financial benchmarks at 5× lower cost.",
+    tweet: "Introducing Claude Sonnet 4.6 — full upgrade across coding, computer use, long-context reasoning, and design. With a 1M token context window.",
+    url: "https://x.com/claudeai/status/2023817132581208353",
+  },
+  {
+    id: 2, date: "Feb 19, 2026", approx: false, category: "Office",
+    title: "Claude in PowerPoint",
+    blurb: "Claude is now available directly inside Microsoft PowerPoint — draft slides, rewrite content, and build presentations from scratch without leaving the app.",
+    tweet: "Claude is now in PowerPoint. Draft, rewrite, and build presentations — without leaving your deck.",
+    url: "https://x.com/claudeai/status/2024550844998570324",
+  },
+  {
+    id: 3, date: "Feb 20, 2026", approx: false, category: "Security",
+    title: "Claude Code Security (Research Preview)",
+    blurb: "Claude Code can now scan your codebase for security vulnerabilities, trace data flows, and suggest fixes — all from the CLI. Research preview available on Pro and Max.",
+    tweet: "Introducing Claude Code Security: scan your repo for vulnerabilities and generate fixes, right from the terminal. Research preview.",
+    url: "https://x.com/claudeai/status/2024907535145468326",
+  },
+  {
+    id: 4, date: "Feb 24, 2026", approx: false, category: "Claude Code",
+    title: "Claude Code: Remote Control",
+    blurb: "Kick off a task in your terminal and pick it up from your phone while on a walk or in a meeting. Claude keeps running on your machine; you steer from the Claude app or claude.ai/code.",
+    tweet: "New in Claude Code: Remote Control. Kick off a task in your terminal and pick it up from your phone.",
+    url: "https://x.com/claudeai/status/2026418433911603668",
+  },
+  {
+    id: 5, date: "Feb 25, 2026", approx: false, category: "Cowork",
+    title: "Cowork: Scheduled Tasks",
+    blurb: "Claude can now complete recurring tasks at specific times automatically — a morning brief, weekly spreadsheet updates, Friday team presentations. New Customize section groups skills, plugins, and connectors in one place.",
+    tweet: "New in Cowork: scheduled tasks. Morning briefs, weekly updates, Friday presentations — automatically.",
+    url: "https://x.com/claudeai/status/2026720870631354429",
+  },
+  {
+    id: 6, date: "Mar 6, 2026", approx: false, category: "Platform",
+    title: "Claude Marketplace (Limited Preview)",
+    blurb: "The Claude Marketplace opens in limited preview — browse, install, and publish integrations, skills, and connectors built by third-party developers directly from the Claude interface.",
+    tweet: "Introducing the Claude Marketplace (limited preview): browse and install integrations built by developers.",
+    url: "https://x.com/claudeai/status/2029966517497122886",
+  },
+  {
+    id: 7, date: "Mar 9, 2026", approx: false, category: "Claude Code",
+    title: "Claude Code: Code Review",
+    blurb: "When a PR opens, Claude dispatches a team of agents to hunt for bugs. Used by every engineering team at Anthropic. Part of Claude Code's push to become an autonomous software operations platform.",
+    tweet: "Introducing Code Review for Claude Code. When a PR opens, Claude dispatches a team of agents to hunt for bugs.",
+    url: "https://x.com/claudeai/status/2031088171262554195",
+  },
+  {
+    id: 8, date: "Mar 11, 2026", approx: false, category: "Office",
+    title: "Claude for Excel + PowerPoint: Cross-file Sync",
+    blurb: "The Claude for Excel and PowerPoint add-ins now share full conversation context. Every action in one app is informed by what happened in the other. Adds skills support and gateway connectivity for Bedrock, Vertex AI, and Microsoft Foundry.",
+    tweet: "Claude for Excel and PowerPoint now share full conversation context. Every action in one is informed by everything in the other.",
+    url: "https://x.com/claudeai/status/2032509548297343196",
+  },
+  {
+    id: 9, date: "Mar 13, 2026", approx: false, category: "API",
+    title: "1M Token Context Window: Generally Available",
+    blurb: "The 1 million token context window is now generally available on the Anthropic API — no longer in beta. Process over 75,000 lines of code or hundreds of documents in a single request at standard pricing.",
+    tweet: "The 1M token context window is now generally available. 75,000+ lines of code in a single request, at standard pricing.",
+    url: "https://x.com/claudeai/status/2032509548297343196",
+  },
+  {
+    id: 10, date: "Mar 24, 2026", approx: false, category: "Claude Code",
+    title: "Claude Code: Auto Mode",
+    blurb: "Auto Mode in Claude Code lets Claude make decisions end-to-end without step-by-step confirmation — kick off a task and come back when it's done. Includes guardrails and a new approval flow for destructive actions.",
+    tweet: "New in Claude Code: Auto Mode. Kick off a task and come back when it's done.",
+    url: "https://x.com/claudeai/status/2036503582166393240",
+  },
+  {
+    id: 11, date: "Mar 30, 2026", approx: false, category: "Computer Use",
+    title: "Computer Use in Claude Code (Research Preview)",
+    blurb: "Claude can now open apps, click through your UI, and test what it built — right from the CLI. Write code AND verify it works visually, without switching tools. Research preview on Pro and Max.",
+    tweet: "Computer use is now in Claude Code. Claude can open your apps, click through your UI, and test what it built. Right from the CLI.",
+    url: "https://x.com/claudeai/status/2038663014098899416",
+  },
+  {
+    id: 12, date: "Apr 8, 2026", approx: false, category: "Platform",
+    title: "Claude Managed Agents (Public Beta)",
+    blurb: "Everything you need to build and deploy agents at scale. Pairs an agent harness tuned for performance with production infrastructure — prototype to launch in days. Includes secure sandboxing, built-in tools, and SSE streaming.",
+    tweet: "Introducing Claude Managed Agents: everything you need to build and deploy agents at scale. Public beta.",
+    url: "https://x.com/claudeai/status/2041927687460024721",
+  },
+  {
+    id: 13, date: "Apr 10, 2026", approx: false, category: "Office",
+    title: "Claude for Word (Beta)",
+    blurb: "Claude is now available inside Microsoft Word in beta — draft documents, rewrite sections, summarize long reports, and get writing feedback without leaving the app.",
+    tweet: "Introducing Claude for Word (beta). Draft, edit, and summarize documents — right inside Word.",
+    url: "https://x.com/claudeai/status/2042670341915295865",
+  },
+  {
+    id: 14, date: "Apr 14, 2026", approx: false, category: "Claude Code",
+    title: "Claude Code: Routines (Research Preview)",
+    blurb: "Routines (research preview): configure once, runs on Anthropic's cloud on a schedule, from an API call, or in response to an event. The Claude Code desktop app gets a multi-session sidebar, drag-and-drop layout, integrated terminal, and in-app file editor.",
+    tweet: "Now in research preview: routines in Claude Code. Configure once and it runs on a schedule — no laptop required.",
+    url: "https://x.com/claudeai/status/2044095086460309790",
+  },
+  {
+    id: 15, date: "Apr 17, 2026", approx: false, category: "Design",
+    title: "Claude Design by Anthropic Labs (Research Preview)",
+    blurb: "From Anthropic Labs: make prototypes, slides, and one-pagers by talking to Claude. Powered by Claude Opus 4.7 — our most capable vision model. Research preview on Pro, Max, Team, and Enterprise.",
+    tweet: "Introducing Claude Design by Anthropic Labs: make prototypes, slides, and one-pagers by talking to Claude.",
+    url: "https://x.com/claudeai/status/2045156267690213649",
+  },
+  {
+    id: 16, date: "Apr 30, 2026", approx: false, category: "Security",
+    title: "Claude Security (Public Beta for Enterprise)",
+    blurb: "Powered by Opus 4.7, Claude Security scans entire codebases for vulnerabilities, traces data flows semantically, and generates fixes — false-positive rate below 5%. Available from the Claude.ai sidebar or claude.ai/security.",
+    tweet: "Claude Security is now in public beta for Enterprise. Scan your repo for deep vulnerabilities and generate fixes.",
+    url: "https://x.com/claudeai/status/2049898739783897537",
+  },
+  {
+    id: 17, date: "May 5, 2026", approx: false, category: "Finance",
+    title: "Financial Services Agent Templates",
+    blurb: "Ten ready-to-run agent templates for financial services — pitchbooks, KYC screening, month-end close. Claude for Excel, PowerPoint, and Word are now generally available. Outlook coming soon.",
+    tweet: "New for financial services: ready-to-run Claude agent templates for pitchbooks, valuations, and closing the books.",
+    url: "https://x.com/claudeai/status/2051679629488865498",
+  },
+  {
+    id: 18, date: "May 6, 2026", approx: false, category: "Platform",
+    title: "Dreaming in Claude Managed Agents (Research Preview)",
+    blurb: "Dreaming in Managed Agents (research preview) — Claude inspects past sessions, identifies gaps, and self-improves. Plus multi-agent orchestration and Outcomes (public beta) — set success criteria and let Claude iterate until done.",
+    tweet: "Live from Code with Claude: launching Dreaming in Claude Managed Agents. Claude inspects past sessions and self-improves.",
+    url: "https://x.com/claudeai/status/2052067399088664981",
+  },
+];
+
+const CAT_ICONS = {
+  "Model":        "spark",
+  "API":          "stack",
+  "Claude Code":  "terminal",
+  "Cowork":       "people",
+  "Platform":     "robot",
+  "Office":       "grid",
+  "Computer Use": "cursor",
+  "Design":       "pencil",
+  "Security":     "shield",
+  "Finance":      "ledger",
+};
+
+const Icon = ({ name, size = 72 }) => {
+  const stroke = "#0A0A0A";
+  const hl = "#7DD8FF";
+  const sw = 2.8;
+  const common = {
+    width: size, height: size, viewBox: "0 0 100 100",
+    fill: "none", stroke, strokeWidth: sw,
+    strokeLinecap: "round", strokeLinejoin: "round",
+  };
+  switch (name) {
+    case "spark": return (
+      <svg {...common}>
+        <path d="M50 12 L56 42 L86 50 L56 58 L50 88 L44 58 L14 50 L44 42 Z" fill={hl} />
+        <circle cx="22" cy="22" r="3" fill={stroke} />
+        <circle cx="80" cy="80" r="3" fill={stroke} />
+        <path d="M78 22 l4 4 M82 22 l-4 4" />
+      </svg>);
+    case "stack": return (
+      <svg {...common}>
+        <rect x="18" y="62" width="64" height="18" rx="2" fill={hl} />
+        <rect x="22" y="44" width="56" height="18" rx="2" />
+        <rect x="26" y="26" width="48" height="18" rx="2" />
+        <path d="M30 35 h20 M30 53 h28 M30 71 h36" />
+      </svg>);
+    case "trophy": return (
+      <svg {...common}>
+        <path d="M30 20 h40 v20 a20 20 0 0 1 -40 0 z" fill={hl} />
+        <path d="M30 28 h-10 a8 8 0 0 0 8 12" />
+        <path d="M70 28 h10 a8 8 0 0 1 -8 12" />
+        <path d="M44 60 v10 h12 v-10" />
+        <rect x="36" y="70" width="28" height="8" rx="1" />
+        <path d="M44 30 l4 4 l8 -8" />
+      </svg>);
+    case "phone": return (
+      <svg {...common}>
+        <rect x="32" y="14" width="36" height="72" rx="6" fill={hl} />
+        <path d="M32 24 h36 M32 76 h36" />
+        <circle cx="50" cy="81" r="2" fill={stroke} />
+        <path d="M42 38 l8 8 l16 -16" />
+      </svg>);
+    case "clock": return (
+      <svg {...common}>
+        <circle cx="50" cy="52" r="32" fill={hl} />
+        <path d="M50 32 v20 l14 8" />
+        <path d="M50 20 v4 M50 80 v4 M18 52 h4 M78 52 h4" />
+        <path d="M30 14 l-6 6 M70 14 l6 6" />
+      </svg>);
+    case "brain": return (
+      <svg {...common}>
+        <path d="M50 22 c-12 0 -20 8 -20 18 c-6 2 -8 8 -6 14 c-2 4 0 10 6 12 c2 8 10 12 20 10 z" fill={hl} />
+        <path d="M50 22 c12 0 20 8 20 18 c6 2 8 8 6 14 c2 4 0 10 -6 12 c-2 8 -10 12 -20 10 z" />
+        <path d="M50 22 v54" />
+        <path d="M40 38 c4 2 6 6 4 10 M60 38 c-4 2 -6 6 -4 10" />
+        <path d="M38 58 c4 0 8 4 6 10 M62 58 c-4 0 -8 4 -6 10" />
+      </svg>);
+    case "magnify": return (
+      <svg {...common}>
+        <circle cx="42" cy="42" r="22" fill={hl} />
+        <path d="M58 58 l22 22" />
+        <path d="M34 42 l6 6 l14 -14" />
+      </svg>);
+    case "chart": return (
+      <svg {...common}>
+        <rect x="14" y="18" width="72" height="58" rx="4" />
+        <path d="M22 66 l14 -18 l12 8 l16 -22 l14 12" fill={hl} />
+        <path d="M22 66 l14 -18 l12 8 l16 -22 l14 12" />
+        <circle cx="36" cy="48" r="2.5" fill={stroke} />
+        <circle cx="48" cy="56" r="2.5" fill={stroke} />
+        <circle cx="64" cy="34" r="2.5" fill={stroke} />
+        <path d="M14 76 h72" />
+      </svg>);
+    case "grid": return (
+      <svg {...common}>
+        <rect x="16" y="16" width="30" height="30" rx="3" fill={hl} />
+        <rect x="54" y="16" width="30" height="30" rx="3" />
+        <rect x="16" y="54" width="30" height="30" rx="3" />
+        <rect x="54" y="54" width="30" height="30" rx="3" fill={hl} />
+        <path d="M50 31 h4 M31 50 v4 M65 31 v4 M50 65 h4" />
+      </svg>);
+    case "cursor": return (
+      <svg {...common}>
+        <rect x="14" y="20" width="72" height="50" rx="4" fill={hl} />
+        <path d="M14 64 h72" />
+        <path d="M40 76 l8 -6 l4 0 l8 6" />
+        <path d="M48 38 l0 24 l6 -6 l4 8 l4 -2 l-4 -8 l8 0 z" fill="white" stroke={stroke} />
+      </svg>);
+    case "terminal": return (
+      <svg {...common}>
+        <rect x="14" y="22" width="72" height="56" rx="4" fill={hl} />
+        <path d="M14 34 h72" />
+        <circle cx="22" cy="28" r="2" fill={stroke} />
+        <circle cx="30" cy="28" r="2" fill={stroke} />
+        <circle cx="38" cy="28" r="2" fill={stroke} />
+        <path d="M24 50 l8 6 l-8 6" />
+        <path d="M40 64 h20" />
+      </svg>);
+    case "robot": return (
+      <svg {...common}>
+        <rect x="22" y="32" width="56" height="44" rx="6" fill={hl} />
+        <circle cx="38" cy="50" r="4" fill={stroke} />
+        <circle cx="62" cy="50" r="4" fill={stroke} />
+        <path d="M38 64 h24" />
+        <path d="M50 24 v8 M44 22 h12" />
+        <path d="M22 50 h-6 M78 50 h6" />
+      </svg>);
+    case "people": return (
+      <svg {...common}>
+        <circle cx="34" cy="34" r="10" fill={hl} />
+        <circle cx="66" cy="34" r="10" />
+        <path d="M16 78 c0 -12 8 -22 18 -22 s18 10 18 22" fill={hl} />
+        <path d="M48 78 c0 -12 8 -22 18 -22 s18 10 18 22" />
+      </svg>);
+    case "loop": return (
+      <svg {...common}>
+        <path d="M28 50 a22 22 0 0 1 38 -14" fill={hl} />
+        <path d="M28 50 a22 22 0 0 1 38 -14" />
+        <path d="M58 28 l8 8 l-8 8" />
+        <path d="M72 50 a22 22 0 0 1 -38 14" />
+        <path d="M42 72 l-8 -8 l8 -8" />
+      </svg>);
+    case "pencil": return (
+      <svg {...common}>
+        <path d="M22 78 l8 -22 l40 -40 l14 14 l-40 40 z" fill={hl} />
+        <path d="M62 24 l14 14" />
+        <path d="M30 56 l14 14" />
+        <path d="M22 78 l8 -2 l-6 -6 z" fill={stroke} />
+      </svg>);
+    case "shield": return (
+      <svg {...common}>
+        <path d="M50 14 l28 8 v22 c0 22 -14 38 -28 42 c-14 -4 -28 -20 -28 -42 v-22 z" fill={hl} />
+        <path d="M38 48 l8 8 l16 -18" />
+      </svg>);
+    case "ledger": return (
+      <svg {...common}>
+        <rect x="20" y="14" width="60" height="72" rx="3" fill={hl} />
+        <path d="M30 14 v72 M30 30 h50 M30 46 h50 M30 62 h50" />
+        <path d="M62 22 l4 4 l8 -8" />
+        <text x="44" y="42" fontFamily="serif" fontSize="12" fill={stroke} stroke="none">$</text>
+      </svg>);
+    case "moon": return (
+      <svg {...common}>
+        <path d="M62 18 a32 32 0 1 0 22 50 a26 26 0 0 1 -22 -50 z" fill={hl} />
+        <circle cx="30" cy="28" r="2" fill={stroke} />
+        <circle cx="22" cy="48" r="1.6" fill={stroke} />
+        <circle cx="80" cy="22" r="1.6" fill={stroke} />
+        <path d="M14 70 l3 0 M16 70 l0 3 M15 71 l1 1 M82 78 l3 0 M84 76 l0 3" />
+      </svg>);
+    default: return null;
+  }
+};
+
+const Scribble = ({ kind }) => {
+  const props = { fill: "none", stroke: "#0a0a0a", strokeWidth: 2.6, strokeLinecap: "round", strokeLinejoin: "round" };
+  if (kind === "arrow") return (
+    <svg viewBox="0 0 80 40" width="80" height="40" {...props}>
+      <path d="M4 28 q20 -28 50 -16 q12 4 22 -4" />
+      <path d="M70 4 l8 4 l-4 8" />
+    </svg>);
+  if (kind === "star") return (
+    <svg viewBox="0 0 40 40" width="40" height="40" {...props}>
+      <path d="M20 4 L24 16 L36 18 L26 26 L30 38 L20 30 L10 38 L14 26 L4 18 L16 16 Z" fill="#7DD8FF" />
+    </svg>);
+  return null;
+};
+
+function App() {
+  const [open, setOpen] = useState(null);
+
+  return (
+    <div className="page layout-zigzag">
+      <header className="hero">
+        <div className="hero-inner">
+          <div className="hero-left">
+            <div className="eyebrow">
+              <span className="dot" />
+              Builder Summit · Bangalore · Feb 2026
+            </div>
+            <h1 className="hero-title">
+              <span className="hero-serif">keep shipping</span>
+              <span className="hero-sub">— 18 weeks of shipping at Anthropic.</span>
+            </h1>
+            <p className="hero-blurb">
+              Every release from <a href="https://x.com/claudeai" target="_blank" rel="noreferrer noopener">@claudeai</a> between
+              {" "}Feb 16 and May 6, 2026 — models, agents, security, design, the works. Tap any card.
+            </p>
+            <div className="hero-stats">
+              <div><strong>18</strong><span>announcements</span></div>
+              <div><strong>2</strong><span>major models</span></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="timeline">
+        <div className="timeline-inner">
+          <div className="timeline-rail" />
+          {RELEASES.map((r, i) => {
+            const isOpen = open === r.id;
+            const side = i % 2 === 0 ? "left" : "right";
+            return (
+              <article
+                key={r.id}
+                className={`entry entry-${side}${isOpen ? " entry-open" : ""}`}
+                onClick={() => setOpen(isOpen ? null : r.id)}
+                role="button"
+                aria-expanded={isOpen}
+                tabIndex={0}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(isOpen ? null : r.id); } }}
+              >
+                <div className="entry-marker">
+                  <div className="marker-dot" />
+                  <div className="marker-num">#{String(r.id).padStart(2, "0")}</div>
+                </div>
+                <div className="entry-card">
+                  <div className="entry-icon">
+                    <Icon name={CAT_ICONS[r.category]} size={60} />
+                  </div>
+                  <div className="entry-body">
+                    <div className="entry-meta">
+                      <span className="entry-cat" data-cat={r.category}>{r.category}</span>
+                      <span className="entry-date">
+                        {r.date}{r.approx && <em> ish</em>}
+                      </span>
+                    </div>
+                    <h2 className="entry-title">{r.title}</h2>
+                    <p className="entry-tweet">"{r.tweet}"</p>
+                    <div className={`entry-expand${isOpen ? " is-open" : ""}`}>
+                      <div className="entry-expand-inner">
+                        <p className="entry-blurb">{r.blurb}</p>
+                        <div className="entry-actions">
+                          <a
+                            href={r.url}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            onClick={(e) => e.stopPropagation()}
+                            className="btn-primary"
+                          >
+                            read the tweet ↗
+                          </a>
+                          <span className="entry-hint">{r.approx ? "date estimated" : "exact date"}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="entry-toggle">
+                      {isOpen ? "Hide details ↑" : "Show details ↓"}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+
+          <div className="timeline-end">
+            <Scribble kind="star" />
+            <p className="end-text">18 releases. 80 days.</p>
+            <p className="end-sub">February — May 2026 · Anthropic</p>
+          </div>
+        </div>
+      </main>
+
+      <footer className="footer">
+        <div className="footer-inner">
+          <Scribble kind="arrow" />
+          <p>
+            Sourced from <a href="https://x.com/claudeai" target="_blank" rel="noreferrer noopener">@claudeai</a> and Anthropic release notes.
+            Dates marked <em>ish</em> are estimated from tweet ID ordering.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
